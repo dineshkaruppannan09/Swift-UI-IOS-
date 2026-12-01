@@ -1,0 +1,17 @@
+var a = 48
+var b = 18
+
+let originalA = a
+let originalB = b
+
+while b != 0 {
+    let temp = b
+    b = a % b
+    a = temp
+}
+
+let gcd = a
+let lcm = (originalA * originalB) / gcd
+
+print("GCD:", gcd)
+print("LCM:", lcm)
