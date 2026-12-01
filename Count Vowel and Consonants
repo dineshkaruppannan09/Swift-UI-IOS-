@@ -1,0 +1,17 @@
+let str = "Hello World"
+
+var vowels = 0
+var consonants = 0
+
+for ch in str.lowercased() {
+    if ch.isLetter {
+        if "aeiou".contains(ch) {
+            vowels += 1
+        } else {
+            consonants += 1
+        }
+    }
+}
+
+print("Vowels:", vowels)
+print("Consonants:", consonants)
