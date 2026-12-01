@@ -1,0 +1,15 @@
+let secretNumber = 25
+var guess = 0
+
+while guess != secretNumber {
+    print("Enter your guess:")
+    guess = Int(readLine()!) ?? 0
+
+    if guess > secretNumber {
+        print("Too High")
+    } else if guess < secretNumber {
+        print("Too Low")
+    } else {
+        print("Correct Answer!")
+    }
+}
