@@ -1,0 +1,74 @@
+import Foundation
+
+print("===== BANK MANAGEMENT SYSTEM =====")
+
+print("Enter account holder name:")
+let name = readLine()!
+
+print("Enter account number:")
+let accountNumber = readLine()!
+
+var balance = 0.0
+var running = true
+
+while running {
+    
+    print("\n===== MENU =====")
+    print("1. Deposit")
+    print("2. Withdraw")
+    print("3. Check Balance")
+    print("4. Account Details")
+    print("5. Exit")
+    
+    print("Enter your choice:")
+    let choice = Int(readLine()!)!
+    
+    if choice == 1 {
+        
+        print("Enter deposit amount:")
+        let amount = Double(readLine()!)!
+        
+        if amount > 0 {
+            balance += amount
+            print("₹\(amount) deposited successfully.")
+            print("Current Balance: ₹\(balance)")
+        } else {
+            print("Invalid amount.")
+        }
+        
+    } else if choice == 2 {
+        
+        print("Enter withdrawal amount:")
+        let amount = Double(readLine()!)!
+        
+        if amount <= 0 {
+            print("Invalid amount.")
+        } else if amount > balance {
+            print("Insufficient balance.")
+        } else {
+            balance -= amount
+            print("₹\(amount) withdrawn successfully.")
+            print("Current Balance: ₹\(balance)")
+        }
+        
+    } else if choice == 3 {
+        
+        print("Current Balance: ₹\(balance)")
+        
+    } else if choice == 4 {
+        
+        print("\n===== ACCOUNT DETAILS =====")
+        print("Name          : \(name)")
+        print("Account Number: \(accountNumber)")
+        print("Balance       : ₹\(balance)")
+        
+    } else if choice == 5 {
+        
+        print("Thank you for using our bank.")
+        running = false
+        
+    } else {
+        
+        print("Invalid choice. Try again.")
+    }
+}
