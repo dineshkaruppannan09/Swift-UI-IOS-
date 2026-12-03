@@ -1,0 +1,100 @@
+import Foundation
+
+var balance = 10000.0
+var transactions: [String] = []
+var isRunning = true
+
+func showBalance() {
+    print("\nCurrent Balance: ₹\(balance)")
+}
+
+func deposit() {
+    print("\nEnter deposit amount:")
+    let amount = Double(readLine()!)!
+
+    if amount > 0 {
+        balance += amount
+        transactions.append("Deposited ₹\(amount)")
+        print("Amount deposited successfully.")
+        print("New Balance: ₹\(balance)")
+    } else {
+        print("Invalid amount.")
+    }
+}
+
+func withdraw() {
+    print("\nEnter withdrawal amount:")
+    let amount = Double(readLine()!)!
+
+    if amount <= 0 {
+        print("Invalid amount.")
+    } else if amount > balance {
+        print("Insufficient balance.")
+    } else {
+        balance -= amount
+        transactions.append("Withdrawn ₹\(amount)")
+        print("Please collect your cash.")
+        print("Remaining Balance: ₹\(balance)")
+    }
+}
+
+func showTransactions() {
+    print("\n===== TRANSACTION HISTORY =====")
+
+    if transactions.isEmpty {
+        print("No transactions available.")
+    } else {
+        for i in 0..<transactions.count {
+            print("\(i + 1). \(transactions[i])")
+        }
+    }
+}
+
+print("===== WELCOME TO ATM =====")
+
+print("Enter your PIN:")
+let pin = Int(readLine()!)!
+
+if pin == 1234 {
+
+    print("\nLogin successful!")
+
+    while isRunning {
+
+        print("""
+        
+        ===== ATM MENU =====
+        1. Check Balance
+        2. Deposit
+        3. Withdraw
+        4. Transaction History
+        5. Exit
+        """)
+
+        print("Enter your choice:")
+        let choice = Int(readLine()!)!
+
+        if choice == 1 {
+            showBalance()
+
+        } else if choice == 2 {
+            deposit()
+
+        } else if choice == 3 {
+            withdraw()
+
+        } else if choice == 4 {
+            showTransactions()
+
+        } else if choice == 5 {
+            print("\nThank you for using the ATM.")
+            isRunning = false
+
+        } else {
+            print("Invalid choice. Please try again.")
+        }
+    }
+
+} else {
+    print("Incorrect PIN.")
+}
