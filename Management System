@@ -1,0 +1,144 @@
+
+import Foundation
+
+struct Student {
+    var id: Int
+    var name: String
+    var marks: [Double]
+
+    var total: Double {
+        marks.reduce(0, +)
+    }
+
+    var average: Double {
+        total / Double(marks.count)
+    }
+
+    var grade: String {
+        if average >= 90 {
+            return "A+"
+        } else if average >= 80 {
+            return "A"
+        } else if average >= 70 {
+            return "B"
+        } else if average >= 60 {
+            return "C"
+        } else if average >= 50 {
+            return "D"
+        } else {
+            return "Fail"
+        }
+    }
+}
+
+var students: [Student] = []
+
+func addStudent() {
+    print("Enter Student ID:")
+    guard let id = Int(readLine() ?? "") else {
+        print("Invalid ID")
+        return
+    }
+
+    print("Enter Student Name:")
+    let name = readLine() ?? ""
+
+    var marks: [Double] = []
+
+    for i in 1...3 {
+        print("Enter mark for subject \(i):")
+        guard let mark = Double(readLine() ?? ""),
+              mark >= 0, mark <= 100 else {
+            print("Invalid mark")
+            return
+        }
+        marks.append(mark)
+    }
+
+    students.append(
+        Student(id: id, name: name, marks: marks)
+    )
+
+    print("Student added successfully!")
+}
+
+func displayStudents() {
+    if students.isEmpty {
+        print("No students found.")
+        return
+    }
+
+    for student in students {
+        print("-----------------------")
+        print("ID: \(student.id)")
+        print("Name: \(student.name)")
+        print("Total: \(student.total)")
+        print("Average: \(student.average)")
+        print("Grade: \(student.grade)")
+    }
+}
+
+func searchStudent() {
+    print("Enter Student ID:")
+    guard let id = Int(readLine() ?? "") else {
+        print("Invalid ID")
+        return
+    }
+
+    if let student = students.first(where: { $0.id == id }) {
+        print("Student: \(student.name)")
+        print("Average: \(student.average)")
+        print("Grade: \(student.grade)")
+    } else {
+        print("Student not found.")
+    }
+}
+
+func findTopper() {
+    guard let topper = students.max(by: {
+        $0.average < $1.average
+    }) else {
+        print("No students available.")
+        return
+    }
+
+    print("Class Topper: \(topper.name)")
+    print("Average: \(topper.average)")
+}
+
+var running = true
+
+while running {
+    print("""
+    
+    ===== STUDENT MANAGEMENT =====
+    1. Add Student
+    2. Display Students
+    3. Search Student
+    4. Find Topper
+    5. Exit
+    """)
+
+    print("Enter choice:")
+
+    guard let choice = Int(readLine() ?? "") else {
+        print("Invalid input")
+        continue
+    }
+
+    switch choice {
+    case 1:
+        addStudent()
+    case 2:
+        displayStudents()
+    case 3:
+        searchStudent()
+    case 4:
+        findTopper()
+    case 5:
+        running = false
+        print("Thank you!")
+    default:
+        print("Invalid choice")
+    }
+}
