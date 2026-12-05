@@ -1,0 +1,27 @@
+VolunteerLogbook
+│
+├── App
+│   ├── VolunteerLogbookApp.swift
+│   └── AppState.swift
+│
+├── Models
+│   └── Shift.swift
+│
+├── Services
+│   ├── BiometricAuthService.swift
+│   └── ShiftStorageService.swift
+│
+├── ViewModels
+│   ├── AuthenticationViewModel.swift
+│   ├── DashboardViewModel.swift
+│   ├── ShiftFormViewModel.swift
+│   └── ShiftListViewModel.swift
+│
+├── Views
+│   ├── Authentication
+│   ├── Dashboard
+│   ├── Shifts
+│   └── Components
+│
+└── Tests
+    └── VolunteerLogbookTests.swift
